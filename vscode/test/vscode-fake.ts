@@ -55,7 +55,40 @@ export class CancellationTokenSource {
   }
 }
 
+export enum StatusBarAlignment {
+  Left = 1,
+  Right = 2,
+}
+
+export class FakeStatusBarItem {
+  text = '';
+  tooltip: string | undefined;
+  name: string | undefined;
+  command: string | undefined;
+  accessibilityInformation: { label: string } | undefined;
+  visible = false;
+  disposed = false;
+  constructor(
+    readonly id: string,
+    readonly alignment: StatusBarAlignment,
+    readonly priority: number,
+  ) {}
+  show(): void {
+    this.visible = true;
+  }
+  hide(): void {
+    this.visible = false;
+  }
+  dispose(): void {
+    this.disposed = true;
+  }
+}
+
 export const window = {
+  createStatusBarItem: vi.fn(
+    (id: string, alignment: StatusBarAlignment, priority: number) => new FakeStatusBarItem(id, alignment, priority),
+  ),
+  showQuickPick: vi.fn(),
   showInputBox: vi.fn(),
   showInformationMessage: vi.fn(),
   showWarningMessage: vi.fn(),
@@ -68,7 +101,12 @@ export const lm = {
   })),
 };
 
+export const env = {
+  openExternal: vi.fn(async (_uri: Uri) => true),
+};
+
 export const commands = {
+  executeCommand: vi.fn(async (_id: string, ..._args: unknown[]) => undefined),
   registerCommand: vi.fn((_id: string, _cb: (...args: unknown[]) => unknown): Disposable => ({
     dispose: () => undefined,
   })),

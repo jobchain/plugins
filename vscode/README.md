@@ -47,6 +47,12 @@ the key is added only at the moment VS Code starts the server. Never paste the k
 |---|---|
 | **Jobchain: Set agent key** | Saves a new key (for example when the old one expires after 30 days) |
 | **Jobchain: Remove agent key** | Deletes the key from VS Code. The key stays valid until it expires or you revoke it in the app |
+| **Jobchain: Show menu** | The same menu as the status bar item |
+
+The **Jobchain** item in the status bar (bottom right) shows whether a key is set — *Jobchain* or
+*Jobchain: set key* — and opens a menu to set, replace or remove the key, open Jobchain or read this
+help. It cannot tell whether the server is connected: VS Code does not share that with extensions;
+use **MCP: List Servers** for that. Right-click the status bar to hide the item.
 
 After changing the key, restart the **Jobchain** server from **MCP: List Servers** if it is
 running. After removing it, the server disappears from the list; stop it there if it is running.

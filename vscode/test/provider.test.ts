@@ -4,7 +4,16 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from './vscode-fake';
 import { agentKeyValidationMessage, isWellFormedAgentKey } from '../src/agentKey';
-import { COMMAND_REMOVE_KEY, COMMAND_SET_KEY, PROVIDER_ID, SECRET_NAME, SERVER_URL } from '../src/constants';
+import {
+  COMMAND_REMOVE_KEY,
+  COMMAND_SET_KEY,
+  COMMAND_SHOW_MENU,
+  HELP_URL,
+  PROVIDER_ID,
+  SECRET_NAME,
+  SERVER_URL,
+  WEB_URL,
+} from '../src/constants';
 import { activate } from '../src/extension';
 import { JobchainMcpProvider } from '../src/provider';
 
@@ -326,7 +335,7 @@ describe('Jobchain: Remove agent key', () => {
 });
 
 describe('activate', () => {
-  it('registers the "jobchain" provider and both commands', () => {
+  it('registers the "jobchain" provider, the three commands and the status bar item', () => {
     const subscriptions: { dispose(): unknown }[] = [];
     const context = { secrets: new FakeSecretStorage(), subscriptions };
     vi.mocked(vscode.lm.registerMcpServerDefinitionProvider).mockClear();
@@ -337,8 +346,8 @@ describe('activate', () => {
     expect(vscode.lm.registerMcpServerDefinitionProvider).toHaveBeenCalledTimes(1);
     expect(vi.mocked(vscode.lm.registerMcpServerDefinitionProvider).mock.calls[0][0]).toBe('jobchain');
     const ids = vi.mocked(vscode.commands.registerCommand).mock.calls.map(([id]) => id);
-    expect(ids).toEqual([COMMAND_SET_KEY, COMMAND_REMOVE_KEY]);
-    expect(subscriptions).toHaveLength(4);
+    expect(ids).toEqual([COMMAND_SET_KEY, COMMAND_REMOVE_KEY, COMMAND_SHOW_MENU]);
+    expect(subscriptions).toHaveLength(6);
   });
 });
 
@@ -352,7 +361,12 @@ describe('manifest and sources', () => {
     expect(manifest.contributes.commands.map((c: { command: string }) => c.command)).toEqual([
       COMMAND_SET_KEY,
       COMMAND_REMOVE_KEY,
+      COMMAND_SHOW_MENU,
     ]);
+  });
+
+  it('activates after startup, so the status bar item is there without opening the chat', () => {
+    expect(manifest.activationEvents).toEqual(['onStartupFinished']);
   });
 
   it('has no setting, environment variable or configuration that could move the server URL', () => {
@@ -360,7 +374,9 @@ describe('manifest and sources', () => {
     for (const src of sources) {
       expect(src).not.toMatch(/process\.env|getConfiguration|globalState|workspaceState/);
     }
-    expect(sources.join('\n').match(/https:\/\/[^\s'"`]+/g)).toEqual([SERVER_URL]);
+    // Only three addresses exist in the code: the MCP server (the only one that gets the key) and
+    // two pages the status bar menu opens in the browser.
+    expect(new Set(sources.join('\n').match(/https:\/\/[^\s'"`]+/g))).toEqual(new Set([SERVER_URL, WEB_URL, HELP_URL]));
   });
 
   it('has no logging and no telemetry', () => {

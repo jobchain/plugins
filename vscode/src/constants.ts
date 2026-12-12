@@ -15,3 +15,8 @@ export const SECRET_NAME = 'jobchain.agentKey';
 
 export const COMMAND_SET_KEY = 'jobchain.setAgentKey';
 export const COMMAND_REMOVE_KEY = 'jobchain.removeAgentKey';
+export const COMMAND_SHOW_MENU = 'jobchain.showMenu';
+
+/** Opened from the status bar menu only (never sent the key). */
+export const WEB_URL = 'https://www.jobchain.com';
+export const HELP_URL = 'https://github.com/jobchain/plugins/tree/main/vscode#readme';

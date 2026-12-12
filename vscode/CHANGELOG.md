@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- **Jobchain** item in the status bar: shows whether an agent key is set (not whether the server is
+  connected, which VS Code does not expose) and opens a menu: set or replace the key, remove it,
+  open Jobchain, help. Also as the command **Jobchain: Show menu**.
+- The extension now starts after VS Code has finished starting (`onStartupFinished`), so the item
+  is there without opening the chat.
+
 ## 0.1.0
 
 - First version. Adds the Jobchain MCP server to VS Code (`https://apis.dev0.jobchain.dev/mcp/v1`,
