@@ -6,15 +6,21 @@ import { SECRET_NAME, SERVER_LABEL, SERVER_URL } from './constants';
  * Offers the Jobchain MCP server to VS Code.
  *
  * Contract:
- * - `provideMcpServerDefinitions` never asks the user anything and never includes the key: VS Code
- *   calls it eagerly and keeps its result around.
- * - `resolveMcpServerDefinition` runs when VS Code starts the server. It reads the key from
- *   SecretStorage, asks for it if there is none, and returns a definition with
- *   `Authorization: Bearer <key>`. If the user cancels, it returns `undefined` and VS Code does
- *   not connect.
+ * - `provideMcpServerDefinitions` never asks the user anything. It offers the server only while a
+ *   well-formed key is stored (otherwise `[]`: a server that could only get a 401 is not listed),
+ *   and never includes the key. VS Code persists these definitions in plain text in the workspace
+ *   state (`mcp.extCachedServers` in state.vscdb), so a header set here would end up on disk.
+ * - `resolveMcpServerDefinition` runs when VS Code's own MCP client starts the server (the Local
+ *   harness). It reads the key from SecretStorage (asking only as a fallback, if it was removed in
+ *   the meantime) and returns a new definition with `Authorization: Bearer <key>`. Without a key
+ *   it returns `undefined` and VS Code does not connect.
+ * - The Copilot harness does not call the resolver and does not receive SecretStorage values, so
+ *   there the server starts without the key (401). This is documented in the README; the way out is
+ *   OAuth on the Jobchain MCP server, not putting the key in `provideMcpServerDefinitions`.
  * - The URL is always `SERVER_URL`, whatever definition VS Code hands back.
- * - The key only ever goes to SecretStorage and to the Authorization header. It is never logged,
- *   shown or written to settings.
+ * - The key only ever goes to SecretStorage and to the Authorization header of a resolved
+ *   definition. It is never logged, shown, written to settings or returned by `provide`.
+ * - Setting or removing the key fires `onDidChangeMcpServerDefinitions` and bumps `version`.
  */
 export class JobchainMcpProvider
   implements vscode.McpServerDefinitionProvider<vscode.McpHttpServerDefinition>, vscode.Disposable
@@ -33,8 +39,9 @@ export class JobchainMcpProvider
 
   constructor(private readonly secrets: vscode.SecretStorage) {}
 
-  provideMcpServerDefinitions(): vscode.McpHttpServerDefinition[] {
-    return [this.definition({})];
+  async provideMcpServerDefinitions(): Promise<vscode.McpHttpServerDefinition[]> {
+    // Never the key here: VS Code writes what this returns to its state database.
+    return (await this.storedKey()) === undefined ? [] : [this.definition({})];
   }
 
   async resolveMcpServerDefinition(
@@ -60,7 +67,7 @@ export class JobchainMcpProvider
     }
     this.notifyChanged();
     void vscode.window.showInformationMessage(
-      'Jobchain agent key saved in VS Code secret storage. If the Jobchain MCP server is running, restart it from "MCP: List Servers".',
+      'Jobchain agent key saved in VS Code secret storage. If the Jobchain MCP server is running, restart it from "MCP: List Servers". If VS Code asks you to sign in to Jobchain, cancel: Jobchain has no sign-in.',
     );
     return true;
   }
@@ -76,7 +83,7 @@ export class JobchainMcpProvider
       {
         modal: true,
         detail:
-          'VS Code will ask for a key the next time it starts the Jobchain MCP server. The key itself stays valid until it expires or is revoked in the Jobchain app.',
+          'The Jobchain MCP server disappears from VS Code until you set a key again. The key itself stays valid until it expires or is revoked in the Jobchain app.',
       },
       'Remove',
     );

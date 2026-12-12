@@ -30,6 +30,11 @@ class FakeSecretStorage {
   keys = vi.fn(async () => [...this.values.keys()]);
 }
 
+/** The keyless definition VS Code keeps from provide(), possibly from an earlier session. */
+function cachedDefinition() {
+  return new vscode.McpHttpServerDefinition('Jobchain', vscode.Uri.parse(SERVER_URL), {}) as unknown as import('vscode').McpHttpServerDefinition;
+}
+
 function newToken() {
   return new vscode.CancellationTokenSource().token;
 }
@@ -104,23 +109,53 @@ describe('agent key format', () => {
 });
 
 describe('provideMcpServerDefinitions', () => {
-  it('offers one HTTP server at the fixed URL, without the key and without asking', async () => {
-    const { provider, secrets } = setup(KEY);
-    const defs = provider.provideMcpServerDefinitions();
+  it('offers one HTTP server at the fixed URL when a key is stored, without the key and without asking', async () => {
+    const { provider } = setup(KEY);
+    const defs = await provider.provideMcpServerDefinitions();
     expect(defs).toHaveLength(1);
     expect(defs[0]).toBeInstanceOf(vscode.McpHttpServerDefinition);
     expect(defs[0].label).toBe('Jobchain');
     expect(defs[0].uri.toString()).toBe('https://apis.dev0.jobchain.dev/mcp/v1');
+    // VS Code persists these definitions in plain text (workspace state, "mcp.extCachedServers"),
+    // so the key must never be part of them.
     expect(defs[0].headers).toEqual({});
-    expect(secrets.get).not.toHaveBeenCalled();
+    expect(JSON.stringify(defs)).not.toContain(KEY);
     expect(vscode.window.showInputBox).not.toHaveBeenCalled();
+  });
+
+  it('offers nothing when no key is stored, so no server that can only get a 401 is listed', async () => {
+    const { provider } = setup();
+    await expect(provider.provideMcpServerDefinitions()).resolves.toEqual([]);
+    expect(vscode.window.showInputBox).not.toHaveBeenCalled();
+  });
+
+  it('offers nothing when what is stored is not a well-formed key', async () => {
+    const { provider } = setup('not-a-key');
+    await expect(provider.provideMcpServerDefinitions()).resolves.toEqual([]);
+    expect(vscode.window.showInputBox).not.toHaveBeenCalled();
+  });
+
+  it('lists the server once a key is set and drops it once the key is removed', async () => {
+    const { provider, changes } = setup();
+    await expect(provider.provideMcpServerDefinitions()).resolves.toEqual([]);
+
+    vi.mocked(vscode.window.showInputBox).mockResolvedValue(KEY);
+    await provider.setKeyInteractively();
+    const listed = await provider.provideMcpServerDefinitions();
+    expect(listed).toHaveLength(1);
+    expect(listed[0].headers).toEqual({});
+
+    vi.mocked(vscode.window.showWarningMessage).mockResolvedValue('Remove');
+    await provider.removeKey();
+    await expect(provider.provideMcpServerDefinitions()).resolves.toEqual([]);
+    expect(changes).toHaveBeenCalledTimes(2);
   });
 });
 
 describe('resolveMcpServerDefinition', () => {
   it('uses the stored key as a Bearer token without asking', async () => {
     const { provider } = setup(KEY);
-    const [def] = provider.provideMcpServerDefinitions();
+    const [def] = await provider.provideMcpServerDefinitions();
     const resolved = await provider.resolveMcpServerDefinition(def, newToken());
     expect(resolved?.headers).toEqual({ Authorization: `Bearer ${KEY}` });
     expect(resolved?.uri.toString()).toBe(SERVER_URL);
@@ -132,7 +167,7 @@ describe('resolveMcpServerDefinition', () => {
   it('asks for the key when there is none, stores it and connects', async () => {
     const { provider, secrets } = setup();
     vi.mocked(vscode.window.showInputBox).mockResolvedValue(`${KEY}\n`);
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     const resolved = await provider.resolveMcpServerDefinition(def, newToken());
 
     expect(vscode.window.showInputBox).toHaveBeenCalledTimes(1);
@@ -146,7 +181,7 @@ describe('resolveMcpServerDefinition', () => {
   it('does not connect when the user cancels', async () => {
     const { provider, secrets } = setup();
     vi.mocked(vscode.window.showInputBox).mockResolvedValue(undefined);
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     await expect(provider.resolveMcpServerDefinition(def, newToken())).resolves.toBeUndefined();
     expect(secrets.store).not.toHaveBeenCalled();
   });
@@ -154,7 +189,7 @@ describe('resolveMcpServerDefinition', () => {
   it('does not connect or store anything with a malformed key', async () => {
     const { provider, secrets } = setup();
     vi.mocked(vscode.window.showInputBox).mockResolvedValue('jc_live_tooShort');
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     await expect(provider.resolveMcpServerDefinition(def, newToken())).resolves.toBeUndefined();
     expect(secrets.store).not.toHaveBeenCalled();
   });
@@ -162,7 +197,7 @@ describe('resolveMcpServerDefinition', () => {
   it('asks again if what is stored is not a well-formed key', async () => {
     const { provider } = setup('not-a-key');
     vi.mocked(vscode.window.showInputBox).mockResolvedValue(KEY);
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     const resolved = await provider.resolveMcpServerDefinition(def, newToken());
     expect(vscode.window.showInputBox).toHaveBeenCalledTimes(1);
     expect(resolved?.headers.Authorization).toBe(`Bearer ${KEY}`);
@@ -188,7 +223,7 @@ describe('resolveMcpServerDefinition', () => {
     const { provider } = setup();
     let answer!: (v: string) => void;
     vi.mocked(vscode.window.showInputBox).mockReturnValue(new Promise((r) => (answer = r)));
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     const a = provider.resolveMcpServerDefinition(def, newToken());
     const b = provider.resolveMcpServerDefinition(def, newToken());
     await Promise.resolve();
@@ -203,7 +238,7 @@ describe('resolveMcpServerDefinition', () => {
     const { provider } = setup(KEY);
     const source = new vscode.CancellationTokenSource();
     source.cancel();
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     await expect(provider.resolveMcpServerDefinition(def, source.token)).resolves.toBeUndefined();
   });
 
@@ -211,7 +246,7 @@ describe('resolveMcpServerDefinition', () => {
     const { provider, secrets } = setup();
     secrets.failOnStore = true;
     vi.mocked(vscode.window.showInputBox).mockResolvedValue(KEY);
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     const resolved = await provider.resolveMcpServerDefinition(def, newToken());
     expect(resolved?.headers.Authorization).toBe(`Bearer ${KEY}`);
     expect(vscode.window.showErrorMessage).toHaveBeenCalledTimes(1);
@@ -222,14 +257,16 @@ describe('Jobchain: Set agent key', () => {
   it('stores the new key, fires the change event and bumps the version', async () => {
     const { provider, secrets, changes } = setup(KEY);
     vi.mocked(vscode.window.showInputBox).mockResolvedValue(OTHER_KEY);
-    const before = provider.provideMcpServerDefinitions()[0].version;
+    const before = (await provider.provideMcpServerDefinitions())[0].version;
 
     await expect(provider.setKeyInteractively()).resolves.toBe(true);
 
     expect(secrets.values.get(SECRET_NAME)).toBe(OTHER_KEY);
     expect(changes).toHaveBeenCalledTimes(1);
-    expect(provider.provideMcpServerDefinitions()[0].version).not.toBe(before);
-    const resolved = await provider.resolveMcpServerDefinition(provider.provideMcpServerDefinitions()[0], newToken());
+    const [after] = await provider.provideMcpServerDefinitions();
+    expect(after.version).not.toBe(before);
+    expect(after.headers).toEqual({});
+    const resolved = await provider.resolveMcpServerDefinition(after, newToken());
     expect(resolved?.headers.Authorization).toBe(`Bearer ${OTHER_KEY}`);
   });
 
@@ -282,7 +319,7 @@ describe('Jobchain: Remove agent key', () => {
     vi.mocked(vscode.window.showWarningMessage).mockResolvedValue('Remove');
     await provider.removeKey();
     vi.mocked(vscode.window.showInputBox).mockResolvedValue(undefined);
-    const [def] = provider.provideMcpServerDefinitions();
+    const def = cachedDefinition();
     await expect(provider.resolveMcpServerDefinition(def, newToken())).resolves.toBeUndefined();
     expect(vscode.window.showInputBox).toHaveBeenCalledTimes(1);
   });

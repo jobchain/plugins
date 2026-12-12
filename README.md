@@ -9,7 +9,7 @@ manages the company approves each one in the Jobchain app with their PIN. Agents
 ## Install
 
 You need an agent key from the Jobchain app (see below).
-VS Code with GitHub Copilot or another MCP chat (VS Code 1.101+): use the Jobchain extension in [vscode/](vscode/README.md).
+VS Code with GitHub Copilot or another MCP chat (VS Code 1.101+; for now only the Local agent harness, see its README): use the Jobchain extension in [vscode/](vscode/README.md).
 
 ### Claude Code (terminal or VS Code)
 

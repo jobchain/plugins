@@ -15,6 +15,13 @@ telemetry.
   agent mode).
 - An agent key from the Jobchain app (see below).
 
+> **Current limitation: Local harness only.** VS Code adds the key only when its own MCP client
+> starts the server, which is what the **Local** agent harness uses. The **Copilot** harness (the
+> default in current VS Code) does not receive keys from extensions, so there the server starts
+> without the key and Jobchain answers 401. Until the Jobchain MCP server supports OAuth sign-in,
+> use the Local harness (deprecated by VS Code, removed in February 2027) or the
+> [Jobchain plugin](https://github.com/jobchain/plugins#readme) for Claude Code or OpenAI Codex.
+
 ## Get an agent key
 
 1. In the Jobchain app, open your company and go to **AI agents → New agent**. Only an owner or
@@ -25,22 +32,24 @@ telemetry.
 ## Connect
 
 1. Install the extension.
-2. Run **Jobchain: Set agent key** from the Command Palette and paste the key. Or just start the
-   **Jobchain** server from **MCP: List Servers**: VS Code asks for the key the first time.
-3. Ask the chat, for example: *"Use Jobchain to draft a weekend waiter job in Vienna, 2 openings,
+2. Run **Jobchain: Set agent key** from the Command Palette and paste the key. The **Jobchain**
+   server appears in **MCP: List Servers** only once a key is set.
+3. In the chat, choose the Local harness (see the limitation above).
+4. Ask the chat, for example: *"Use Jobchain to draft a weekend waiter job in Vienna, 2 openings,
    14.50 €/h."*
 
 The key is stored in VS Code secret storage, which your operating system encrypts. It is never
 written to `settings.json`, to `mcp.json` or to any other file, and it is not synced between
-machines. Never paste the key into the chat.
+machines. The server definition that VS Code keeps in its state database never contains the key:
+the key is added only at the moment VS Code starts the server. Never paste the key into the chat.
 
 | Command | What it does |
 |---|---|
 | **Jobchain: Set agent key** | Saves a new key (for example when the old one expires after 30 days) |
 | **Jobchain: Remove agent key** | Deletes the key from VS Code. The key stays valid until it expires or you revoke it in the app |
 
-After changing or removing the key, restart or stop the **Jobchain** server from
-**MCP: List Servers** if it is running.
+After changing the key, restart the **Jobchain** server from **MCP: List Servers** if it is
+running. After removing it, the server disappears from the list; stop it there if it is running.
 
 ## What the agent can do
 
@@ -62,8 +71,9 @@ according to the Jobchain price list.
 
 | What you see | What to do |
 |---|---|
-| The server does not start and VS Code asked for no key | Run **Jobchain: Set agent key** |
-| 401 when connecting | The key is wrong, expired or revoked. Create a new one in the app and run **Jobchain: Set agent key** |
+| No **Jobchain** server in **MCP: List Servers** | No key is set. Run **Jobchain: Set agent key** |
+| VS Code asks you to sign in, register a client or enter a client ID for `apis.dev0.jobchain.dev` | Cancel. Jobchain has no sign-in. Either you are in the Copilot harness (see the limitation above: switch to Local), or the agent key is wrong, expired or revoked: create a new one in the app (Company → AI agents), run **Jobchain: Set agent key**, then restart the server from **MCP: List Servers** |
+| 401 when connecting | Same as the row above |
 | No `laboral_*` tools | The agent lacks permissions. Ask the chat to run `cuenta_ver` |
 | `agent_billing_blocked` (402) | This month's API credit or the agent's cap is used up. It resets on the 1st (UTC) |
 
@@ -74,10 +84,12 @@ Using Claude Code or OpenAI Codex instead? Install the
 
 ### En español
 
-Extensión de Jobchain para VS Code. Instálala y ejecuta **Jobchain: Set agent key** (o arranca el
-servidor **Jobchain** desde **MCP: List Servers**) y pega la clave del agente que creas en la app
-(Empresa → Agentes de IA, con tu PIN). La clave se guarda cifrada en el almacén de secretos de VS
-Code, nunca en un archivo, y la dirección del servidor va fija. Todo entra como borrador y lo
+Extensión de Jobchain para VS Code. Instálala, ejecuta **Jobchain: Set agent key** y pega la clave
+del agente que creas en la app (Empresa → Agentes de IA, con tu PIN); el servidor **Jobchain**
+aparece en **MCP: List Servers** solo cuando hay clave. La clave se guarda cifrada en el almacén de
+secretos de VS Code, nunca en un archivo, y la dirección del servidor va fija. **Por ahora solo
+funciona con el arnés Local** del chat (VS Code lo retira en febrero de 2027): el arnés Copilot no
+recibe la clave y Jobchain responde 401; si VS Code te pide iniciar sesión en Jobchain, cancela. Todo entra como borrador y lo
 publica una persona de la empresa con su PIN. Para quitar la clave: **Jobchain: Remove agent key**.
 
 ## License
