@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "jobchain": {
+      "type": "http",
+      "url": "https://apis.dev0.jobchain.dev/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}

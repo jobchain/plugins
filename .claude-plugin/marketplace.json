@@ -1,0 +1,15 @@
+{
+  "name": "jobchain",
+  "owner": {
+    "name": "Jobchain",
+    "url": "https://www.jobchain.com"
+  },
+  "description": "Official Jobchain plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "jobchain",
+      "source": "./plugins/jobchain",
+      "description": "Connect Claude Code to Jobchain: create and manage job-posting drafts for your company with an AI agent. Everything is a draft until a person approves it with their PIN."
+    }
+  ]
+}

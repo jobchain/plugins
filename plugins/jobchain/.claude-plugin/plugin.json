@@ -1,0 +1,28 @@
+{
+  "name": "jobchain",
+  "version": "0.1.0",
+  "displayName": "Jobchain",
+  "description": "Conecta Claude Code con el servidor MCP de Jobchain: borradores de vacante en Laboral y comandos guiados. Todo entra como borrador; lo publica una persona con su PIN.",
+  "author": {
+    "name": "Jobchain"
+  },
+  "repository": "https://github.com/jobchain/claude-plugins",
+  "keywords": [
+    "jobchain",
+    "mcp",
+    "laboral",
+    "vacantes",
+    "agentes"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Clave del agente de Jobchain",
+      "description": "La clave jc_live_… (o jc_test_…) que te dio la superapp al crear el agente. Se guarda cifrada en el almacén de credenciales de Claude Code, nunca en un archivo.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "homepage": "https://www.jobchain.com",
+  "license": "Apache-2.0"
+}
