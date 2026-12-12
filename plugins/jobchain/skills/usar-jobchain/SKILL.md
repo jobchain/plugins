@@ -1,10 +1,10 @@
 ---
 description: Reglas para trabajar con Jobchain a través de su servidor MCP (herramientas cuenta_ver y laboral_*). Úsala SIEMPRE antes de llamar a una herramienta de Jobchain, al crear, editar, listar o descartar borradores de vacante, y cuando una herramienta de Jobchain devuelva un error.
-when_to_use: El usuario pide algo de Jobchain, Laboral, vacantes, borradores de vacante o la cuenta del agente; o una herramienta mcp__plugin_jobchain_jobchain__* devuelve isError.
+when_to_use: El usuario pide algo de Jobchain, Laboral, vacantes, borradores de vacante o la cuenta del agente; o una herramienta de Jobchain devuelve un error.
 user-invocable: false
 ---
 
-# Cómo usar Jobchain desde Claude Code
+# Cómo usar Jobchain desde tu asistente de IA
 
 Estás conectado al servidor MCP de Jobchain como el **agente de IA de una empresa**. Todo lo que
 haces cuenta como hecho por ese agente, y una persona de la empresa responde de ello.
@@ -16,8 +16,8 @@ haces cuenta como hecho por ese agente, y una persona de la empresa responde de 
    desde la superapp, con su PIN o su huella**. Nunca digas que algo «está publicado».
 2. **Nunca muevas dinero.** No hay ninguna herramienta para pagar, cobrar, aprobar ni firmar, y no
    la busques por otro camino. Nunca pidas al usuario su PIN, su huella ni un código de un solo uso.
-3. **La clave del agente es secreta.** La guarda Claude Code en su almacén de credenciales (la
-   pidió al activar el plugin). Nunca pidas que la peguen en el chat, nunca la imprimas y nunca la
+3. **La clave del agente es secreta.** La guarda tu cliente (Claude Code, Codex…) en su almacén de
+   credenciales al activar el plugin. Nunca pidas que la peguen en el chat, nunca la imprimas y nunca la
    escribas en un archivo. Para saber si funciona, basta con `cuenta_ver`.
 4. **Idempotencia siempre al crear.** En `laboral_crear_borrador_vacante` pasa SIEMPRE
    `claveIdempotencia`:

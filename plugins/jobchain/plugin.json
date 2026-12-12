@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jobchain",
+  "version": "0.1.1",
+  "description": "Connect your AI assistant to Jobchain: create and manage job-posting drafts for your company. Everything is a draft until a person approves it with their PIN in the Jobchain app.",
+  "author": {
+    "name": "Jobchain",
+    "url": "https://www.jobchain.com"
+  },
+  "homepage": "https://www.jobchain.com",
+  "repository": "https://github.com/jobchain/plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "jobchain",
+    "jobs",
+    "recruiting",
+    "mcp",
+    "agents"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Jobchain",
+        "shortDescription": "Job-posting drafts for your company on Jobchain",
+        "longDescription": "Create, review and discard job-posting drafts for your company on Jobchain in plain language. The agent never publishes or moves money: a person who owns or manages the company approves each draft with their PIN in the Jobchain app.",
+        "developerName": "Jobchain",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.jobchain.com",
+        "defaultPrompt": [
+          "Use Jobchain to draft a weekend waiter job in Vienna, 2 openings, 14.50 €/h.",
+          "Use Jobchain to list my company's job drafts."
+        ]
+      }
+    }
+  }
+}

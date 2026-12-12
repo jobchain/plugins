@@ -53,12 +53,21 @@ security add-generic-password -a "$USER" -s jobchain-mcp -w   # te pide la clave
 En la terminal (Claude Code 2.1.275 o posterior):
 
 ```sh
-claude plugin marketplace add jobchain/claude-plugins
+claude plugin marketplace add jobchain/plugins
 claude plugin install jobchain@jobchain
 ```
 
-O dentro de una sesión de Claude Code: `/plugin marketplace add jobchain/claude-plugins` y luego
+O dentro de una sesión de Claude Code: `/plugin marketplace add jobchain/plugins` y luego
 `/plugin install jobchain@jobchain`.
+
+En **Codex** (terminal o la app de escritorio de ChatGPT):
+
+```sh
+codex plugin marketplace add jobchain/plugins
+```
+
+y después instálalo desde el navegador de plugins (`/plugins` en la terminal, pestaña **Plugins**
+en la app). Codex te pide la clave del agente al conectarlo.
 
 Para recibir las versiones nuevas: `claude plugin update jobchain@jobchain`, o activa la
 actualización automática del catálogo `jobchain` en `/plugin`.

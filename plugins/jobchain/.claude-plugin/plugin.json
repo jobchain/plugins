@@ -1,12 +1,12 @@
 {
   "name": "jobchain",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Jobchain",
   "description": "Conecta Claude Code con el servidor MCP de Jobchain: borradores de vacante en Laboral y comandos guiados. Todo entra como borrador; lo publica una persona con su PIN.",
   "author": {
     "name": "Jobchain"
   },
-  "repository": "https://github.com/jobchain/claude-plugins",
+  "repository": "https://github.com/jobchain/plugins",
   "keywords": [
     "jobchain",
     "mcp",

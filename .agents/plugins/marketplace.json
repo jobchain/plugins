@@ -1,0 +1,20 @@
+{
+  "name": "jobchain",
+  "interface": {
+    "displayName": "Jobchain"
+  },
+  "plugins": [
+    {
+      "name": "jobchain",
+      "source": {
+        "source": "local",
+        "path": "./plugins/jobchain"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
