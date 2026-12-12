@@ -1,0 +1,8 @@
+# Only the bundle, the manifest, README, CHANGELOG, LICENSE and the icon go into the .vsix.
+**
+!dist/extension.js
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!images/icon.png

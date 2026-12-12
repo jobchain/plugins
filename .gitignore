@@ -3,3 +3,6 @@
 .env.*
 *.log
 node_modules/
+vscode/node_modules/
+vscode/dist/
+*.vsix
