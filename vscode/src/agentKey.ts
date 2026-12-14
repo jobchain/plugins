@@ -1,11 +1,11 @@
 /**
  * Jobchain agent keys, as issued by Jobchain (backend-auth) and accepted by the MCP server:
- * `jc_live_` or `jc_test_` followed by 43 base62 characters (256 random bits).
+ * `jobs_live_` or `jobs_test_` followed by 43 base62 characters (256 random bits).
  *
  * The extension checks the format before storing the key so that a truncated or mistyped paste
  * is caught here instead of as a 401 later. It never sends a malformed key anywhere.
  */
-export const AGENT_KEY_PATTERN = /^jc_(live|test)_[0-9A-Za-z]{43}$/;
+export const AGENT_KEY_PATTERN = /^jobs_(live|test)_[0-9A-Za-z]{43}$/;
 
 /** Trims surrounding whitespace (a pasted key often brings a newline). */
 export function normalizeAgentKey(input: string): string {
@@ -28,5 +28,5 @@ export function agentKeyValidationMessage(input: string): string | undefined {
   if (isWellFormedAgentKey(key)) {
     return undefined;
   }
-  return 'This is not a Jobchain agent key. It starts with jc_live_ or jc_test_ followed by 43 letters and digits.';
+  return 'This is not a Jobchain agent key. It starts with jobs_live_ or jobs_test_ followed by 43 letters and digits.';
 }

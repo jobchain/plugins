@@ -27,7 +27,7 @@ telemetry.
 1. In the Jobchain app, go to **Wallet → Robots → New agent** and pick the company. Only an owner
    or admin of the company can do this.
 2. Give the agent only the permissions it needs.
-3. Confirm with your PIN. The key (`jc_live_…` or `jc_test_…`) is shown **once**.
+3. Confirm with your PIN. The key (`jobs_live_…` or `jobs_test_…`) is shown **once**.
 
 ## Connect
 

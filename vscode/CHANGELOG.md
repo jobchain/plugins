@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (pre-release)
+
+- Agent keys now start with `jobs_`: `jobs_live_…` or `jobs_test_…` followed by 43 letters and
+  digits. The extension only accepts this format when you paste the key; keys starting with `jc_`
+  are rejected (none were ever issued).
+
 ## 0.3.0 (pre-release)
 
 - The agent key is created in the Jobchain app, in **Wallet → Robots** (one row per agent, with its

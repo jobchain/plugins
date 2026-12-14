@@ -25,7 +25,7 @@ verificada:
    - `laboral.vacantes.read`: ver vacantes y borradores.
    - `laboral.vacantes.write`: crear, editar y descartar borradores.
 3. Confirma con tu PIN o tu huella. La clave se enseña **una sola vez** y tiene la forma
-   `jc_live_…` (o `jc_test_…` para pruebas).
+   `jobs_live_…` (o `jobs_test_…` para pruebas).
 
 Tú respondes de lo que haga el agente. Una clave dura como mucho 30 días y un agente, 90. No pongas
 lista de IP en la clave: hoy esas claves no funcionan a través del MCP.

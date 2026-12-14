@@ -18,8 +18,8 @@ import { activate } from '../src/extension';
 import { JobchainMcpProvider } from '../src/provider';
 
 // Well-formed keys (43 base62 characters after the prefix). Not real keys.
-const KEY = 'jc_live_' + 'A1b2C3d4E5'.repeat(4) + 'xYz';
-const OTHER_KEY = 'jc_test_' + 'Zz9Yy8Xx7W'.repeat(4) + 'abc';
+const KEY = 'jobs_live_' + 'A1b2C3d4E5'.repeat(4) + 'xYz';
+const OTHER_KEY = 'jobs_test_' + 'Zz9Yy8Xx7W'.repeat(4) + 'abc';
 
 class FakeSecretStorage {
   readonly values = new Map<string, string>();
@@ -98,13 +98,15 @@ describe('agent key format', () => {
   });
 
   it.each([
-    ['other environment', 'jc_prod_' + 'a'.repeat(43)],
+    ['other environment', 'jobs_prod_' + 'a'.repeat(43)],
+    ['old jc_live_ prefix', 'jc_live_' + 'a'.repeat(43)],
+    ['old jc_test_ prefix', 'jc_test_' + 'a'.repeat(43)],
     ['too short', KEY.slice(0, -1)],
     ['too long', KEY + 'a'],
     ['with Bearer prefix', `Bearer ${KEY}`],
     ['inner space', KEY.slice(0, 20) + ' ' + KEY.slice(21)],
     ['non-base62', KEY.slice(0, -1) + '-'],
-    ['upper-case prefix', KEY.replace('jc_live_', 'JC_LIVE_')],
+    ['upper-case prefix', KEY.replace('jobs_live_', 'JOBS_LIVE_')],
   ])('rejects a malformed key (%s) without echoing it', (_name, bad) => {
     const message = agentKeyValidationMessage(bad);
     expect(message).toBeTypeOf('string');
@@ -197,7 +199,7 @@ describe('resolveMcpServerDefinition', () => {
 
   it('does not connect or store anything with a malformed key', async () => {
     const { provider, secrets } = setup();
-    vi.mocked(vscode.window.showInputBox).mockResolvedValue('jc_live_tooShort');
+    vi.mocked(vscode.window.showInputBox).mockResolvedValue('jobs_live_tooShort');
     const def = cachedDefinition();
     await expect(provider.resolveMcpServerDefinition(def, newToken())).resolves.toBeUndefined();
     expect(secrets.store).not.toHaveBeenCalled();

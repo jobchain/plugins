@@ -18,7 +18,7 @@
     "api_key": {
       "type": "string",
       "title": "Clave del agente de Jobchain",
-      "description": "La clave jc_live_… (o jc_test_…) que te dio la superapp al crear el agente. Se guarda cifrada en el almacén de credenciales de Claude Code, nunca en un archivo.",
+      "description": "La clave jobs_live_… (o jobs_test_…) que te dio la superapp al crear el agente. Se guarda cifrada en el almacén de credenciales de Claude Code, nunca en un archivo.",
       "sensitive": true,
       "required": true
     }

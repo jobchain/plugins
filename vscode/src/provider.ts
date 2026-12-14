@@ -146,8 +146,8 @@ export class JobchainMcpProvider
       {
         title: 'Jobchain agent key',
         prompt:
-          'Paste the agent key (jc_live_… or jc_test_…) that the Jobchain app showed when an owner or admin created the agent (Wallet → Robots). It is stored in VS Code secret storage.',
-        placeHolder: 'jc_live_…',
+          'Paste the agent key (jobs_live_… or jobs_test_…) that the Jobchain app showed when an owner or admin created the agent (Wallet → Robots). It is stored in VS Code secret storage.',
+        placeHolder: 'jobs_live_…',
         password: true,
         ignoreFocusOut: true,
         validateInput: agentKeyValidationMessage,

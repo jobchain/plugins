@@ -4,7 +4,7 @@ import { COMMAND_REMOVE_KEY, COMMAND_SET_KEY, COMMAND_SHOW_MENU, HELP_URL, SECRE
 import { JobchainStatusBar } from '../src/statusBar';
 
 // Well-formed key (43 base62 characters after the prefix). Not a real key.
-const KEY = 'jc_live_' + 'A1b2C3d4E5'.repeat(4) + 'xYz';
+const KEY = 'jobs_live_' + 'A1b2C3d4E5'.repeat(4) + 'xYz';
 
 class FakeSecretStorage {
   readonly values = new Map<string, string>();
@@ -75,7 +75,7 @@ describe('status bar item', () => {
   });
 
   it('treats a malformed stored value as "no key"', async () => {
-    const { bar, item } = setup('jc_live_short');
+    const { bar, item } = setup('jobs_live_short');
     expect(await bar.refresh()).toBe(false);
     expect(item.text).toBe('$(key) Jobchain: set key');
   });

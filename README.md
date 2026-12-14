@@ -20,8 +20,8 @@ claude plugin marketplace add jobchain/plugins
 claude plugin install jobchain@jobchain
 ```
 
-When you enable the plugin, Claude Code asks once for your **agent key** (`jc_live_…` or
-`jc_test_…`) and stores it in its encrypted credential store.
+When you enable the plugin, Claude Code asks once for your **agent key** (`jobs_live_…` or
+`jobs_test_…`) and stores it in its encrypted credential store.
 
 ### OpenAI Codex (CLI or the ChatGPT desktop app)
 
