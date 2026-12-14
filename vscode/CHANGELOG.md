@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (pre-release)
+
+- The agent key is created in the Jobchain app, in **Wallet → Robots** (one row per agent, with its
+  company). Messages and the status bar menu point there.
+- Same server as before (`https://apis.dev0.jobchain.dev/mcp/v1`, test environment, `jc_test_`
+  keys) and the same limitation: the Local agent harness only.
+
 ## 0.2.0
 
 - **Jobchain** item in the status bar: shows whether an agent key is set (not whether the server is

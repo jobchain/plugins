@@ -3,7 +3,7 @@
   "publisher": "jobchain",
   "displayName": "Jobchain",
   "description": "Connect your AI assistant in VS Code to Jobchain: create and manage job-posting drafts for your company. Everything is a draft until a person approves it with their PIN in the Jobchain app.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
   "homepage": "https://www.jobchain.com",

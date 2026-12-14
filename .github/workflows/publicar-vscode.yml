@@ -1,0 +1,52 @@
+# Publica la extensión de VS Code (carpeta vscode/) en la tienda de Visual Studio Code, SIN contraseñas
+# guardadas: Trusted Publishing (OIDC). La política está en marketplace.visualstudio.com/manage →
+# publisher jobchain → Trusted Publishing (owner jobchain, repo plugins, workflow publicar-vscode.yml,
+# sin environment). El token OIDC dura 15 min y se canjea una sola vez; si falla, no hay plan B con PAT.
+#
+# Se lanza A MANO (Actions → «Publicar extensión de VS Code» → Run workflow) eligiendo si es
+# pre-release. La versión sale de vscode/package.json: súbela antes por commit (una versión publicada
+# como pre-release no se puede volver a usar para la estable; impar = pre-release, par = estable).
+name: Publicar extensión de VS Code
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: "¿Pre-release?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-vscode
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: vscode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Publicar
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.prerelease }}" = "true" ]; then
+            npx --yes @vscode/vsce publish --oidc --pre-release
+          else
+            npx --yes @vscode/vsce publish --oidc
+          fi
