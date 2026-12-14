@@ -98,8 +98,9 @@ del agente.
 | `laboral_descartar_borrador_vacante` | `laboral.vacantes.write` | 0 € |
 
 Cada plan trae un crédito API al mes (Básico 5 €, Profesional 15 €, Avanzado 100 €, Corporativo
-200 €) y cada agente tiene un tope de 50 € al mes. No se cobran los errores, las llamadas
-rechazadas por límite ni las repeticiones.
+200 €). Cada agente tiene además un tope fijo de 50 € al mes: no lo eliges tú. No hay saldo
+prepagado ni recargas. No se cobran los errores, las llamadas rechazadas por límite ni las
+repeticiones.
 
 Los comandos `/jobchain:cuenta` y `/jobchain:borradores` aprueban de antemano solo herramientas de
 lectura. Crear, editar y descartar siempre te piden permiso.
@@ -110,7 +111,7 @@ lectura. Crear, editar y descartar siempre te piden permiso.
 |---|---|
 | `/mcp` dice «Failed to connect» con 401 | La clave del plugin está mal o caducó. Revísala desde `/plugin` y, si hace falta, crea otra clave. |
 | No aparecen herramientas `laboral_*` | Al agente le faltan permisos. `/jobchain:cuenta` los enseña. |
-| `agent_billing_blocked` (402) | Se acabó el crédito del mes o el tope del agente. Vuelve el día 1 del mes siguiente (UTC). |
+| `agent_billing_blocked` (402) | Se acabó el crédito del mes o el tope del agente. Vuelve el día 1 del mes siguiente (UTC). Si es el crédito de la empresa, subir de plan lo desbloquea en unos minutos. |
 | `rate_limit_reached` (429) | Demasiadas llamadas por minuto. Claude espera y reintenta. |
 | `upstream_unreachable` (503) | Jobchain no responde. Claude reintenta con la misma clave de idempotencia. |
 
@@ -134,7 +135,8 @@ añádela a la tabla de `skills/usar-jobchain/SKILL.md`, o el test falla.**
 ## Fuentes
 
 - Guía interna «Conecta tu agente de IA a Jobchain» (12-dic-2026), resumida en los puntos 1 y 2.
-- Lista de precios API y MCP v2 (10-dic-2026).
+- Precios, crédito por plan y tope por agente: los del código de Jobchain (`agent-pricing.ts`, en
+  backend-auth). Si otro documento dice otra cosa, manda el código.
 - Documentación oficial de Claude Code, consultada el 12-dic-2026:
   - Manifiesto del plugin: https://code.claude.com/docs/en/plugins-reference
   - Componentes (skills, comandos, servidores MCP): https://code.claude.com/docs/en/plugins/components.md

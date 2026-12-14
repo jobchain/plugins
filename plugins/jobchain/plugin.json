@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jobchain",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Connect your AI assistant to Jobchain: create and manage job-posting drafts for your company. Everything is a draft until a person approves it with their PIN in the Jobchain app.",
   "author": {
     "name": "Jobchain",

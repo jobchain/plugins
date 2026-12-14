@@ -12,15 +12,15 @@ Llama a `cuenta_ver` (gratis: no consulta ningún servicio) y enseña:
 - **Permisos** (`permisos`), cada uno con lo que permite:
   - `laboral.vacantes.read`: ver vacantes y borradores.
   - `laboral.vacantes.write`: crear, editar y descartar borradores de vacante.
-  - `empresa.read`, `equipo.read`: leer la ficha de la empresa y el equipo (todavía sin
-    herramientas).
+  - `empresa.read`, `equipo.read`: leer la ficha de la empresa y el equipo (sin herramientas en
+    este servidor).
   - Cualquier otro: dilo tal cual, sin inventar qué hace.
 - **Herramientas** (`herramientas`): las que puede usar ahora mismo.
 
 ## Crédito
 
 `cuenta_ver` no devuelve el plan ni el crédito gastado, y hoy no hay ninguna herramienta que lo
-haga: **no lo inventes**. Explica lo que corresponde por plan (lista v2):
+haga: **no lo inventes**. Explica lo que corresponde por plan:
 
 | Plan | Crédito API al mes | Agentes | Llamadas por minuto |
 |---|---|---|---|
@@ -30,9 +30,10 @@ haga: **no lo inventes**. Explica lo que corresponde por plan (lista v2):
 | Avanzado | 100 € | 10 | 300 |
 | Corporativo | 200 € | 25 | 600 |
 
-Y que cada agente tiene además un tope de 50 € al mes. Si una herramienta devuelve
-`agent_billing_blocked` (402), el crédito o el tope del mes están agotados hasta el día 1 del mes
-siguiente (UTC).
+Y que cada agente tiene además un tope fijo de 50 € al mes, que el usuario no elige. No hay saldo
+prepagado ni recargas. Si una herramienta devuelve `agent_billing_blocked` (402), el crédito o el
+tope del mes están agotados hasta el día 1 del mes siguiente (UTC). Si es el crédito de la
+empresa, subir de plan lo desbloquea en unos minutos.
 
 ## Si falla
 

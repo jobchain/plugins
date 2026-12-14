@@ -3,7 +3,7 @@
 Connect the AI assistant in VS Code to your company on [Jobchain](https://www.jobchain.com): create
 job-posting drafts, review them and keep them tidy, in plain language.
 
-**Nothing goes live on its own.** The agent only creates drafts and proposals. A person who owns or
+**Nothing goes live on its own.** The agent only creates drafts. A person who owns or
 manages the company approves each one in the Jobchain app with their PIN. Agents never move money.
 
 This extension adds the Jobchain MCP server to VS Code. It has no settings and collects no
@@ -26,7 +26,7 @@ telemetry.
 
 1. In the Jobchain app, open your company and go to **AI agents → New agent**. Only an owner or
    admin of the company can do this.
-2. Give the agent only the permissions it needs, and a monthly spending cap.
+2. Give the agent only the permissions it needs.
 3. Confirm with your PIN. The key (`jc_live_…` or `jc_test_…`) is shown **once**.
 
 ## Connect
@@ -61,8 +61,9 @@ running. After removing it, the server disappears from the list; stop it there i
 
 The tools come from the Jobchain MCP server, and the chat only sees those the agent's permissions
 allow: check the agent's account (`cuenta_ver`), list job postings, and list, view, create, edit
-and discard job-posting drafts. API calls are billed per use from your company's prepaid balance,
-according to the Jobchain price list.
+and discard job-posting drafts. API calls are paid from the monthly API credit that comes with your
+company's plan. Each agent can also spend at most 50 € a month. This cap is fixed: you do not
+choose it. There is no prepaid balance and no top-up.
 
 ## Security
 
@@ -81,7 +82,7 @@ according to the Jobchain price list.
 | VS Code asks you to sign in, register a client or enter a client ID for `apis.dev0.jobchain.dev` | Cancel. Jobchain has no sign-in. Either you are in the Copilot harness (see the limitation above: switch to Local), or the agent key is wrong, expired or revoked: create a new one in the app (Company → AI agents), run **Jobchain: Set agent key**, then restart the server from **MCP: List Servers** |
 | 401 when connecting | Same as the row above |
 | No `laboral_*` tools | The agent lacks permissions. Ask the chat to run `cuenta_ver` |
-| `agent_billing_blocked` (402) | This month's API credit or the agent's cap is used up. It resets on the 1st (UTC) |
+| `agent_billing_blocked` (402) | This month's API credit or the agent's cap is used up. It resets on the 1st (UTC). If it is the company's credit, a higher plan unblocks it within minutes |
 
 Using Claude Code or OpenAI Codex instead? Install the
 [Jobchain plugin](https://github.com/jobchain/plugins#readme).

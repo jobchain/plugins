@@ -50,16 +50,17 @@ Solo ves las que permiten los permisos del agente. Si una no aparece, falta su p
 | `laboral_editar_borrador_vacante` | `laboral.vacantes.write` | Cambia campos de un borrador abierto | 0,005 € |
 | `laboral_descartar_borrador_vacante` | `laboral.vacantes.write` | Descarta un borrador (definitivo) | 0 € |
 
-## Precios (lista v2, 10-dic-2026)
+## Precios
 
 - **No se cobran** los errores, las llamadas rechazadas por límite (429) ni las repeticiones que
   devuelven algo ya hecho (`yaExistia: true`).
 - Cada plan trae un **crédito API al mes**, en euros, que no se acumula: Básico 5 €, Profesional
   15 €, Avanzado 100 €, Corporativo 200 €. El plan Gratis no tiene crédito. Además, cada agente
-  tiene un tope de 50 € al mes.
-- Publicar una vacante (lo hace una persona, con PIN) cuenta en la cuota del plan como si se
-  publicara desde la app, y la API cobra 1 € al ejecutarse. Tú no publicas: solo informa si te
-  preguntan.
+  tiene un tope fijo de 50 € al mes. No hay saldo prepagado ni recargas.
+- Publicar una vacante lo hace una persona, con PIN, y cuesta lo mismo que desde la app: gratis
+  mientras queden vacantes gratis del plan ese mes y, después, el precio del plan en JOB. Si la
+  propuso un agente, la API cobra además 1 € del crédito al publicarse. Tú no publicas: solo
+  informa si te preguntan.
 - Ahorra: pide páginas de 50 como mucho (`limit: 50`) y no repitas listados que ya tienes.
 
 ## Errores y qué hacer
@@ -75,7 +76,7 @@ texto.
 | 403 | `agent_scope_missing` | Al agente le falta un permiso (en `detalles`) | Dile qué permiso falta. Lo concede la persona responsable creando el agente con ese permiso |
 | 403 | `agent_token_not_allowed`, `secure_operation_not_permitted` | La operación es solo para personas (con PIN) | Explica que lo hace una persona desde la app. No busques otro camino |
 | 403 | `company_context_invalid` | La empresa del agente no es válida o está inactiva | Para y avisa al usuario |
-| 402 | `agent_billing_blocked` | Se acabó el crédito del mes de la empresa o el tope de 50 € del agente | Para todas las llamadas de pago. `cuenta_ver` y descartar siguen funcionando. Avisa: se desbloquea el día 1 del mes siguiente (UTC) |
+| 402 | `agent_billing_blocked` | Se acabó el crédito del mes de la empresa o el tope de 50 € del agente | Para todas las llamadas de pago. `cuenta_ver` y descartar siguen funcionando. Avisa: se desbloquea el día 1 del mes siguiente (UTC) o, si es el crédito de la empresa, unos minutos después de subir de plan |
 | 429 | `rate_limit_reached`, `too_many_auth_failures` | Demasiadas llamadas por minuto, o demasiadas claves malas desde esta dirección | Espera `reintentarEnSegundos` (60 si no viene) y reintenta una vez. Nunca en paralelo |
 | 503 | `upstream_unreachable`, `agents_disabled` | Jobchain no responde o los agentes están apagados | Reintenta tras `reintentarEnSegundos`, como mucho 3 veces, doblando la espera. Al crear, con la MISMA `claveIdempotencia`. Al editar, antes de repetir mira con `laboral_ver_borrador_vacante` si el cambio ya llegó (editar se cobra por petición) |
 | 423 | `feature_not_enabled` | Esta función está apagada en este entorno | Avisa; no reintentes |

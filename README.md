@@ -3,7 +3,7 @@
 Use Claude Code or OpenAI Codex to work with your company on [Jobchain](https://www.jobchain.com)
 through an AI agent: create job-posting drafts, review them and keep them tidy, in plain language.
 
-**Nothing goes live on its own.** The agent only creates drafts and proposals. A person who owns or
+**Nothing goes live on its own.** The agent only creates drafts. A person who owns or
 manages the company approves each one in the Jobchain app with their PIN. Agents never move money.
 
 ## Install
@@ -39,7 +39,7 @@ Never paste the key into the chat or into a file.
 
 1. In the Jobchain app, open your company and go to **AI agents → New agent**. Only an owner or
    admin of the company can do this.
-2. Give the agent only the permissions it needs, and a monthly spending cap.
+2. Give the agent only the permissions it needs.
 3. Confirm with your PIN. The key is shown **once**.
 
 ## Commands
@@ -48,9 +48,12 @@ Never paste the key into the chat or into a file.
 |---|---|
 | `/jobchain:vacante [description]` | Guides you through a job-posting **draft** and creates it when you say yes |
 | `/jobchain:borradores` | Lists your company's drafts and discards the ones you choose |
-| `/jobchain:cuenta` | Shows which agent you are, your company, permissions and plan |
+| `/jobchain:cuenta` | Shows which agent you are, your company, permissions and tools, and the API credit of each plan |
 
-API calls are billed per use from your company's prepaid balance, according to the Jobchain price list.
+API calls are paid from the monthly API credit that comes with your company's plan (from 5 € to
+200 €). Each agent can also spend at most 50 € a month. This cap is fixed: you do not choose it.
+There is no prepaid balance and no top-up. When the credit runs out, paid calls answer 402 until
+the 1st of the next month (UTC), or until the company moves to a higher plan.
 
 ## Updates
 
