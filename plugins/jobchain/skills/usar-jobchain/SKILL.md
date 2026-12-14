@@ -71,7 +71,7 @@ texto.
 
 | Código HTTP | `error` | Qué pasa | Qué haces |
 |---|---|---|---|
-| 401 | `missing_credentials`, `invalid_credentials` | Falta la clave, está mal, revocada o caducada (dura 30 días como mucho) | Para. Pide al usuario que revise la clave en la configuración del plugin o cree una nueva en la superapp. No reintentes |
+| 401 | `missing_credentials`, `invalid_credentials` | Falta la clave, está mal, revocada o caducada (dura 30 días como mucho) | Para. Pide al usuario que revise la clave en la configuración del plugin o cree una nueva en la superapp (Billetera → Robots, en la ficha del agente). No reintentes |
 | 401 | `agent_token_rejected`, `invalid_access_token` | Fallo temporal de Jobchain o clave revocada hace poco | Reintenta UNA vez pasado `reintentarEnSegundos`; si se repite, para y avisa |
 | 403 | `agent_scope_missing` | Al agente le falta un permiso (en `detalles`) | Dile qué permiso falta. Lo concede la persona responsable creando el agente con ese permiso |
 | 403 | `agent_token_not_allowed`, `secure_operation_not_permitted` | La operación es solo para personas (con PIN) | Explica que lo hace una persona desde la app. No busques otro camino |

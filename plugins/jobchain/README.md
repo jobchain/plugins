@@ -18,8 +18,9 @@ nunca mueve dinero.
 Solo lo puede hacer una persona **propietaria o administradora** de la empresa, con la identidad
 verificada:
 
-1. En la superapp, entra en tu empresa y abre **Agentes de IA → Nuevo agente**. Mientras esa
-   pantalla no exista, el agente se crea por la API de Jobchain ID, también con tu PIN.
+1. En la superapp, abre **Billetera → Robots → Nuevo agente** y elige la empresa. En **Robots**
+   hay una fila por agente; en su ficha ves sus claves y permisos, creas una clave nueva (con tu
+   PIN) o lo revocas. También se puede crear por la API de Jobchain ID, con tu PIN.
 2. Dale solo los permisos que necesite:
    - `laboral.vacantes.read`: ver vacantes y borradores.
    - `laboral.vacantes.write`: crear, editar y descartar borradores.

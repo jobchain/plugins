@@ -83,7 +83,7 @@ export class JobchainMcpProvider
       {
         modal: true,
         detail:
-          'The Jobchain MCP server disappears from VS Code until you set a key again. The key itself stays valid until it expires or is revoked in the Jobchain app.',
+          'The Jobchain MCP server disappears from VS Code until you set a key again. The key itself stays valid until it expires or is revoked in the Jobchain app (Wallet → Robots).',
       },
       'Remove',
     );
@@ -146,7 +146,7 @@ export class JobchainMcpProvider
       {
         title: 'Jobchain agent key',
         prompt:
-          'Paste the agent key (jc_live_… or jc_test_…) that the Jobchain app showed when an owner or admin created the agent. It is stored in VS Code secret storage.',
+          'Paste the agent key (jc_live_… or jc_test_…) that the Jobchain app showed when an owner or admin created the agent (Wallet → Robots). It is stored in VS Code secret storage.',
         placeHolder: 'jc_live_…',
         password: true,
         ignoreFocusOut: true,

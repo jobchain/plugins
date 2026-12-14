@@ -41,4 +41,4 @@ empresa, subir de plan lo desbloquea en unos minutos.
   `/mcp` y mire `plugin:jobchain:jobchain`, y que revise la clave en la configuración
   del plugin (nunca la pidas en el chat ni la imprimas).
 - `invalid_credentials` o `missing_credentials`: la clave falta, está mal o caducó; se crea una
-  nueva en la superapp.
+  nueva en la superapp (Billetera → Robots, en la ficha del agente).

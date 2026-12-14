@@ -78,7 +78,7 @@ export class JobchainStatusBar implements vscode.Disposable {
       this.item.accessibilityInformation = { label: 'Jobchain, agent key set. Open Jobchain menu.' };
     } else {
       this.item.text = '$(key) Jobchain: set key';
-      this.item.tooltip = 'Jobchain: no agent key yet. Click to set the key an owner or admin created in the Jobchain app.';
+      this.item.tooltip = 'Jobchain: no agent key yet. Click to set the key an owner or admin created in the Jobchain app (Wallet → Robots).';
       this.item.accessibilityInformation = { label: 'Jobchain, no agent key. Open Jobchain menu to set it.' };
     }
   }

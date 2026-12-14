@@ -37,8 +37,8 @@ Never paste the key into the chat or into a file.
 
 ## Get an agent key
 
-1. In the Jobchain app, open your company and go to **AI agents → New agent**. Only an owner or
-   admin of the company can do this.
+1. In the Jobchain app, go to **Wallet → Robots → New agent** and pick the company. Only an owner
+   or admin of the company can do this.
 2. Give the agent only the permissions it needs.
 3. Confirm with your PIN. The key is shown **once**.
 
@@ -71,7 +71,7 @@ In Claude Code you can also turn on auto-update for the `jobchain` marketplace i
 Plugin de Jobchain para Claude Code y Codex. En Claude Code:
 `claude plugin marketplace add jobchain/plugins` y después `claude plugin install jobchain@jobchain`.
 En Codex: `codex plugin marketplace add jobchain/plugins` e instálalo desde `/plugins`.
-Al activarlo, te pide la clave del agente que creas en la app (Empresa → Agentes de IA). Todo entra
+Al activarlo, te pide la clave del agente que creas en la app (Billetera → Robots → Nuevo agente). Todo entra
 como borrador, y lo publica una persona de la empresa con su PIN. Instrucciones completas en
 [plugins/jobchain/README.md](plugins/jobchain/README.md).
 
