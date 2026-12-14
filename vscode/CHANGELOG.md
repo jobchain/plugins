@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 (pre-release)
+
+- New icon: the Jobchain app icon (shield on a white background, 256 px), readable on light and dark themes.
+
 ## 0.3.1 (pre-release)
 
 - Agent keys now start with `jobs_`: `jobs_live_…` or `jobs_test_…` followed by 43 letters and
