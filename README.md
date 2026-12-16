@@ -53,12 +53,14 @@ identity (document chip and live check, or Jobchain ID), and you must be 14 or o
 3. Read what your agent will see, accept it and confirm with your PIN. The key (`jobs_test_…`) is
    shown **once** and lasts 30 days. When it expires, create another agent.
 
-**For a company.** An owner or admin creates the agent with their PIN, and the company must be
-confirmed in the commercial register. There is no screen for this yet, only the Jobchain API. There
-is no screen to approve an agent's proposals yet either, and job-posting drafts made by an agent
-cannot be published yet.
+**For a company.** An owner or admin creates the agent with their PIN. That **person** must be
+confirmed in the commercial register as a representative of the company, and the company needs a paid
+plan. There is no screen for this yet, only the Jobchain API. There is no screen to approve an
+agent's proposals yet either, and job-posting drafts made by an agent cannot be published yet.
 
-You can remove permissions later but not add them. To give an agent more, create another one.
+**In both cases**, there is no screen to change an agent's permissions later. To give it more or
+fewer, stop it and create another one. The Jobchain API can remove permissions from a personal
+agent, but not from a company agent, and it can never add them.
 
 ## Commands
 

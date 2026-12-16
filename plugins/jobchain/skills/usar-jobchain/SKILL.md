@@ -36,7 +36,8 @@ clave.
    y pide confirmación.
 6. **Di lo que ha pasado de verdad.** Un borrador o una propuesta `pending` no están publicados. Solo
    lo está una propuesta `executed`.
-7. **Los permisos no se amplían.** Si falta uno, hace falta otro agente que lo tenga.
+7. **Los permisos no se amplían.** Si falta uno, hace falta otro agente que lo tenga. Si sobra uno, no
+   prometas que se puede quitar: la skill `cuenta` explica qué se puede cambiar.
 
 ## Si actúas para una persona
 
@@ -173,7 +174,7 @@ mensajes del servidor dicen que los agentes se crean en «Billetera → Robots»
 | `agent_token_rejected`, `invalid_access_token` (401) | Reintenta UNA vez pasado `reintentarEnSegundos`. Si se repite, para y avisa |
 | `agent_scope_missing` (403) | Di qué permiso falta (`detalles`) y que hace falta otro agente con él. No reintentes |
 | `agent_token_not_allowed`, `secure_operation_not_permitted` (403) | Lo tiene que hacer una persona. No busques otro camino |
-| `agent_billing_blocked` (402) | Para las llamadas de pago. Siguen las de 0 €. Se desbloquea el día 1 (UTC) o, si es el crédito del plan, unos minutos después de subir de plan |
+| `agent_billing_blocked` (402) | Para. Solo siguen `cuenta_ver`, descartar borradores, retirar propuestas o posts y quitar de Guardadas. **Proponer no**, aunque cueste 0 €. No descartes ni retires nada por este error. Se desbloquea el día 1 (UTC) o, si es el crédito del plan, unos minutos después de subir de plan |
 | `rate_limit_reached`, `agent_key_rate_limited`, `too_many_auth_failures` (429) | Espera `reintentarEnSegundos` (60 si no viene) y reintenta una vez. Nunca en paralelo. Si se repite con `agent_key_rate_limited`, puede que la clave se use en varios sitios |
 | `upstream_unreachable`, `agent_limits_unavailable`, `shutting_down` (503) | Reintenta tras `reintentarEnSegundos`, 3 veces como mucho, doblando la espera |
 | `agents_disabled` (503), `feature_not_enabled` (423) | Está apagado en este entorno. Avisa y no reintentes |

@@ -49,10 +49,11 @@ página todavía no puede renovarla: cuando caduque, crea otro agente.
 
 ### Para una empresa
 
-Lo crea, con su PIN, una persona **propietaria o administradora** de la empresa, que tiene que estar
-confirmada en el registro mercantil y tener un plan con agentes. **Todavía no hay pantalla**: solo se
-puede por la API de Jobchain. Tampoco hay aún pantalla para aprobar las propuestas del agente, y sus
-borradores de vacante todavía no se pueden publicar.
+Lo crea, con su PIN, una persona **propietaria o administradora** de la empresa. Esa **persona** tiene
+que estar confirmada en el registro mercantil como representante de la empresa, y la empresa necesita
+un plan de pago. **Todavía no hay pantalla**: solo se puede por la API de Jobchain. Tampoco hay aún
+pantalla para aprobar las propuestas del agente, y sus borradores de vacante todavía no se pueden
+publicar.
 
 Permisos con herramientas en este plugin:
 
@@ -66,8 +67,10 @@ No pongas lista de IP en la clave: hoy esas claves no funcionan a través del MC
 
 ### En los dos casos
 
-Tú respondes de lo que haga el agente. Dale solo los permisos que necesite: después puedes quitarlos,
-pero no añadir más. Para eso hace falta otro agente. Una clave dura como mucho 30 días y un agente, 90.
+Tú respondes de lo que haga el agente. Dale solo los permisos que necesite: después no hay pantalla
+para cambiarlos. Para darle más o menos, páralo y crea otro. La API de Jobchain permite quitar permisos
+a un agente personal, pero no a uno de empresa, y nunca añadirlos. Una clave dura como mucho 30 días y
+un agente, 90.
 
 ## 2. Ten la clave a mano
 

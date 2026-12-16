@@ -32,7 +32,9 @@ Llama a `cuenta_ver` (gratis: no consulta ningún servicio) y enseña:
   Cualquier otro: dilo tal cual y di que hoy no tiene herramientas aquí. No inventes qué hace.
 - **Herramientas** (`herramientas`): las que puede usar ahora mismo.
 
-Los permisos se pueden quitar, pero no añadir: para tener más, hace falta otro agente.
+No hay pantalla para cambiar los permisos de un agente: para darle más o menos, la persona lo para y
+crea otro. La API de Jobchain permite quitar permisos a un agente personal, pero no a uno de empresa,
+y nunca añadirlos.
 
 ## Crédito
 
