@@ -48,11 +48,15 @@ The key lasts 30 days. The page cannot renew it yet: when it expires, create ano
 
 ### For a company
 
-An owner or admin creates the agent with their PIN, and the company must be confirmed in the
-commercial register. There is no screen for this yet, only the Jobchain API.
+An owner or admin creates the agent with their PIN. That **person** must be confirmed in the
+commercial register as a representative of the company, and the company needs a paid plan. There is
+no screen for this yet, only the Jobchain API.
 
-In both cases you can remove permissions later but not add them. To give an agent more, create
-another one.
+### In both cases
+
+Turn on only the permissions the agent needs: there is no screen to change them later. To give an
+agent more or fewer, stop it and create another one. The Jobchain API can remove permissions from a
+personal agent, but not from a company agent, and it can never add them.
 
 ## Connect
 
