@@ -1,8 +1,8 @@
 {
   "name": "jobchain",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "displayName": "Jobchain",
-  "description": "Conecta Claude Code con el servidor MCP de Jobchain: borradores de vacante en Laboral y comandos guiados. Todo entra como borrador; lo publica una persona con su PIN.",
+  "description": "Conecta Claude Code con Jobchain. Agente personal: busca y guarda ofertas de empleo, ve tus candidaturas y cuándo estás ocupado. Agente de empresa: borradores de vacante y posts de texto en Social. Ningún agente mueve dinero. Entorno de pruebas.",
   "author": {
     "name": "Jobchain"
   },
@@ -12,13 +12,16 @@
     "mcp",
     "laboral",
     "vacantes",
+    "empleo",
+    "calendario",
+    "social",
     "agentes"
   ],
   "userConfig": {
     "api_key": {
       "type": "string",
       "title": "Clave del agente de Jobchain",
-      "description": "La clave jobs_live_… (o jobs_test_…) que te dio la superapp al crear el agente. Se guarda cifrada en el almacén de credenciales de Claude Code, nunca en un archivo.",
+      "description": "La clave jobs_test_… que Jobchain enseñó una sola vez al crear el agente. Un agente personal se crea en app.dev0.jobchain.dev/agentes. Se guarda cifrada en el almacén de credenciales de Claude Code, nunca en un archivo.",
       "sensitive": true,
       "required": true
     }

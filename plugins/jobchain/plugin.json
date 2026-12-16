@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jobchain",
-  "version": "0.1.2",
-  "description": "Connect your AI assistant to Jobchain: create and manage job-posting drafts for your company. Everything is a draft until a person approves it with their PIN in the Jobchain app.",
+  "version": "0.2.0",
+  "description": "Connect your AI assistant to Jobchain. Personal agent: search and save job offers, see your applications and when you are busy. Company agent: job-posting drafts and Social text posts. Agents never move money. Test environment.",
   "author": {
     "name": "Jobchain",
     "url": "https://www.jobchain.com"
@@ -13,7 +13,10 @@
   "keywords": [
     "jobchain",
     "jobs",
+    "job-search",
     "recruiting",
+    "calendar",
+    "social",
     "mcp",
     "agents"
   ],
@@ -21,8 +24,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Jobchain",
-        "shortDescription": "Job-posting drafts for your company on Jobchain",
-        "longDescription": "Create, review and discard job-posting drafts for your company on Jobchain in plain language. The agent never publishes or moves money: a person who owns or manages the company approves each draft with their PIN in the Jobchain app.",
+        "shortDescription": "Jobchain for people and companies",
+        "longDescription": "With a personal agent: search open job offers, save them, and see your applications and when you are busy. It cannot apply for you. With a company agent: prepare job-posting drafts and Social text posts; a post is published only when an owner or admin approves it with their PIN. Agents never move money. This version connects to the Jobchain test environment.",
         "developerName": "Jobchain",
         "category": "Productivity",
         "capabilities": [
@@ -31,8 +34,9 @@
         ],
         "websiteURL": "https://www.jobchain.com",
         "defaultPrompt": [
-          "Use Jobchain to draft a weekend waiter job in Vienna, 2 openings, 14.50 €/h.",
-          "Use Jobchain to list my company's job drafts."
+          "Use Jobchain to find open waiter jobs in Vienna and save the best three.",
+          "Use Jobchain to draft a weekend waiter job in Vienna for my company, 2 openings, 14.50 €/h.",
+          "Use Jobchain to tell me who you act for and what you can do."
         ]
       }
     }

@@ -9,7 +9,7 @@
     {
       "name": "jobchain",
       "source": "./plugins/jobchain",
-      "description": "Connect Claude Code to Jobchain: create and manage job-posting drafts for your company with an AI agent. Everything is a draft until a person approves it with their PIN."
+      "description": "Connect Claude Code to Jobchain with an AI agent. Personal agent: search and save job offers, see your applications and when you are busy. Company agent: job-posting drafts and Social text posts. Agents never move money. Test environment."
     }
   ]
 }

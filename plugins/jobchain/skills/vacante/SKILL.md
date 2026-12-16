@@ -1,5 +1,5 @@
 ---
-description: Crea, de forma guiada, un BORRADOR de vacante de la empresa en Jobchain Laboral (laboral_crear_borrador_vacante). Úsala cuando el usuario quiera preparar una vacante u oferta de empleo en Jobchain.
+description: Crea, de forma guiada, un BORRADOR de vacante de la empresa en Jobchain Laboral (laboral_crear_borrador_vacante). Solo para agentes de empresa. Úsala cuando una empresa quiera preparar una vacante en Jobchain; para buscar trabajo, usa la skill empleo.
 argument-hint: "[descripción libre: puesto, ciudad, salario, horario…]"
 allowed-tools: mcp__plugin_jobchain_jobchain__cuenta_ver
 ---
@@ -8,10 +8,11 @@ allowed-tools: mcp__plugin_jobchain_jobchain__cuenta_ver
 
 Lo que dio el usuario: $ARGUMENTS
 
-Antes de nada, aplica las reglas de la skill `usar-jobchain` (borrador, idempotencia, nunca dinero,
-la clave no se toca). La herramienta es `laboral_crear_borrador_vacante` y necesita el permiso
+Antes de nada, aplica las reglas de la skill `usar-jobchain` (para quién actúas, idempotencia, nunca
+dinero, la clave no se toca). Esta skill es **solo para agentes de empresa**: si `cuenta_ver` dice
+`para: "persona"`, explica que un agente personal no crea vacantes y para. La herramienta es `laboral_crear_borrador_vacante` y necesita el permiso
 `laboral.vacantes.write`. Si no la ves entre tus herramientas, llama a `cuenta_ver`, enseña los
-permisos y explica que falta ese.
+permisos y explica que falta ese: hace falta otro agente que lo tenga.
 
 ## 1. Reúne los datos
 
@@ -47,7 +48,7 @@ una lista corta. Campos (todos obligatorios salvo `benefits`):
 
 Enseña un resumen legible (puesto, plazas, salario por hora, horario en horas normales, lugar,
 fechas) y la clave de idempotencia que vas a usar. Recuerda que crear un borrador cuesta 0,005 € del
-crédito API y que **no se publica**. Espera un «sí» explícito.
+crédito API (nada, con una clave de prueba) y que **no se publica**. Espera un «sí» explícito.
 
 ## 3. Crea
 
@@ -59,6 +60,6 @@ clave (reglas en `usar-jobchain`). Si contesta `invalid_parameter`, corrige el c
 ## 4. Informa
 
 Di el identificador (`borrador.id`), el estado (`draft`) y si ya existía (`yaExistia`). Termina con:
-«Es un borrador. Para publicarlo, una persona de la empresa lo revisa en la superapp y lo confirma
-con su PIN.» Ofrece editarlo (`laboral_editar_borrador_vacante`, solo los campos que cambian) o
+«Es un borrador: no está publicado y solo lo ve la empresa. En el entorno de pruebas, los borradores
+de un agente todavía no se pueden publicar.» Ofrece editarlo (`laboral_editar_borrador_vacante`, solo los campos que cambian) o
 listarlo con `/jobchain:borradores`.
