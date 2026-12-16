@@ -99,8 +99,9 @@ and what it can do.
 - Save an offer to your saved jobs, with a short note, or remove one that an agent saved. Up to 50
   of each a day. This takes effect at once. It never touches what you saved yourself.
 - List your saved jobs and your applications. No screen in the Jobchain app or website lists saved
-  jobs yet, so ask the chat for them. Applying is up to you: find the offer in the Jobchain app
-  (**Buscar → Empleos**) and confirm with your PIN.
+  jobs yet, so ask the chat for them. Applying is up to you: find the offer on the Jobchain
+  website (**Buscar Empleo**) and confirm with your PIN; the app only shows the most recent offers.
+  If you created your account with Jobchain ID, you cannot apply for jobs yet.
 - List when you are busy. It sees event titles only if you allowed it, and never the titles of
   company events.
 

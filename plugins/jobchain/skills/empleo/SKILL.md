@@ -49,7 +49,8 @@ quitar una, `laboral_oferta_olvidar`, tras confirmar: solo quita las que guardó
 
 Di qué has guardado y qué ha fallado. Termina con: «Guardadas. Todavía no hay una pantalla de Jobchain
 que las enseñe: cuando quieras verlas, pídemelas. Guardar no es aplicar: para aplicar, busca la oferta
-en la app de Jobchain (Buscar → Empleos) y confirma con tu PIN.»
+en la web de Jobchain (Buscar Empleo) y confirma con tu PIN. Si creaste tu cuenta con Jobchain ID,
+todavía no puedes aplicar a ofertas.»
 
 - Si no has guardado ninguna, no lo digas.
 - Si el agente no tiene `yo.laboral.guardadas.read`, no podrás listarlas: cambia «pídemelas» por que

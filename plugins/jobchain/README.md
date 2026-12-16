@@ -123,8 +123,9 @@ actualización automática del catálogo `jobchain` en `/plugin`.
 3. Según el agente:
    - **Personal:** `/jobchain:empleo camarero en Viena`, y elige qué ofertas guardar. Para verlas,
      pídeselas al asistente («enséñame mis ofertas guardadas»): **todavía no hay pantalla** que las
-     enseñe, ni en la app ni en la web. Para aplicar, busca la oferta en la app de Jobchain (**Buscar →
-     Empleos**) y confirma con tu PIN.
+     enseñe, ni en la app ni en la web. Para aplicar, busca la oferta en la web de Jobchain (**Buscar
+     Empleo**) y confirma con tu PIN; la app solo enseña las más recientes. Si creaste tu cuenta **con
+     Jobchain ID, todavía no puedes aplicar** a ofertas.
    - **De empresa:** `/jobchain:vacante camarero en Viena, 2 plazas, 14,50 €/h, viernes y sábados de
      18 a 23`, y después `/jobchain:borradores`: el borrador nuevo aparece en la lista.
 

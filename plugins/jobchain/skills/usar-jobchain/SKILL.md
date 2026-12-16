@@ -52,8 +52,9 @@ clave.
 | `calendario_mis_citas_listar` | `yo.calendario.citas.read` | Cuándo está ocupada, en 92 días como mucho | 0,001 € por página |
 
 - **Guardar y quitar ofertas se hace al momento**, sin borrador ni PIN. Guardar no es aplicar: no digas
-  que has aplicado. Para aplicar, la persona busca la oferta en la app de Jobchain (Buscar → Empleos)
-  y confirma con su PIN.
+  que has aplicado. Para aplicar, la persona busca la oferta en la web de Jobchain (Buscar Empleo) y
+  confirma con su PIN; la app solo enseña las ofertas más recientes. Si creó su cuenta con Jobchain
+  ID, todavía no puede aplicar a ofertas (`secure_operation_self_custody`): díselo antes de mandarla.
 - **Todavía no hay pantalla, ni en la app ni en la web, que enseñe las ofertas guardadas.** Se ven
   pidiéndotelas (`laboral_mis_guardadas_listar`). Si un mensaje del servidor manda a «Guardadas, en la
   app de Jobchain», esa pantalla aún no existe: no mandes allí a la persona.
@@ -192,7 +193,7 @@ Propuestas» aún no existen (ver arriba). Y los agentes no se crean en «Billet
 |---|---|
 | `daily_limit_reached` | Tope diario de la persona, sumando sus agentes. Espera a las 00:00 UTC. No reintentes |
 | `job_not_found` | La oferta no existe o ya no está abierta: busca otra |
-| `saved_by_person` | La guardó la persona: déjala. Si quiere quitarla, lo hace ella en la ficha de la oferta, en la app |
+| `saved_by_person` | La guardó la persona: déjala. Un agente no puede quitarla |
 | `job_not_saved` | Ya no está guardada: no hagas nada |
 | `saved_job_note_invalid` | Reescribe la nota: texto plano, 280 caracteres como mucho, sin enlaces |
 | `invalid_date_range` | Fechas ISO 8601 con zona, `desde` y `hasta` juntas, 92 días como mucho |
