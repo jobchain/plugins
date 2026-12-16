@@ -9,6 +9,7 @@ import {
   COMMAND_SET_KEY,
   COMMAND_SHOW_MENU,
   HELP_URL,
+  PERSONAL_AGENTS_PAGE,
   PROVIDER_ID,
   SECRET_NAME,
   SERVER_URL,
@@ -379,6 +380,25 @@ describe('manifest and sources', () => {
     // Only three addresses exist in the code: the MCP server (the only one that gets the key) and
     // two pages the status bar menu opens in the browser.
     expect(new Set(sources.join('\n').match(/https:\/\/[^\s'"`]+/g))).toEqual(new Set([SERVER_URL, WEB_URL, HELP_URL]));
+  });
+
+  it('says where agents are really created, in the same environment as the server', () => {
+    const readme = readFileSync(join(root, 'README.md'), 'utf8');
+    // "Wallet → Robots" in the app is for robots and vehicles; it never created AI agents.
+    for (const text of [...sources, readme, manifest.description]) {
+      expect(text).not.toMatch(/Wallet → Robots|Billetera → Robots/);
+    }
+    expect(readme).toContain(`https://${PERSONAL_AGENTS_PAGE}`);
+    const environment = (host: string) => host.split('.').slice(1).join('.');
+    expect(environment(PERSONAL_AGENTS_PAGE.split('/')[0])).toBe(environment(new URL(SERVER_URL).host));
+  });
+
+  it('has the same version in the manifest, the lockfile and the top of the changelog', () => {
+    const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
+    const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+    expect(lock.version).toBe(manifest.version);
+    expect(lock.packages[''].version).toBe(manifest.version);
+    expect(changelog.match(/^## (\S+)/m)?.[1]).toBe(manifest.version);
   });
 
   it('has no logging and no telemetry', () => {

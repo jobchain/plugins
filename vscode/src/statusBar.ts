@@ -1,6 +1,14 @@
 import * as vscode from 'vscode';
 import { isWellFormedAgentKey } from './agentKey';
-import { COMMAND_REMOVE_KEY, COMMAND_SET_KEY, COMMAND_SHOW_MENU, HELP_URL, SECRET_NAME, WEB_URL } from './constants';
+import {
+  COMMAND_REMOVE_KEY,
+  COMMAND_SET_KEY,
+  COMMAND_SHOW_MENU,
+  HELP_URL,
+  PERSONAL_AGENTS_PAGE,
+  SECRET_NAME,
+  WEB_URL,
+} from './constants';
 
 /**
  * The "Jobchain" item in the status bar, and the menu it opens.
@@ -74,11 +82,11 @@ export class JobchainStatusBar implements vscode.Disposable {
     if (hasKey) {
       this.item.text = '$(briefcase) Jobchain';
       this.item.tooltip =
-        'Jobchain: agent key set. Your AI assistant can use the Jobchain tools; changes stay drafts until a person approves them with their PIN in the Jobchain app.';
+        "Jobchain: agent key set. Your AI assistant can use the Jobchain tools that the agent's permissions allow. It can never move money.";
       this.item.accessibilityInformation = { label: 'Jobchain, agent key set. Open Jobchain menu.' };
     } else {
       this.item.text = '$(key) Jobchain: set key';
-      this.item.tooltip = 'Jobchain: no agent key yet. Click to set the key an owner or admin created in the Jobchain app (Wallet → Robots).';
+      this.item.tooltip = `Jobchain: no agent key yet. Click to set it. Create a personal agent at ${PERSONAL_AGENTS_PAGE}.`;
       this.item.accessibilityInformation = { label: 'Jobchain, no agent key. Open Jobchain menu to set it.' };
     }
   }

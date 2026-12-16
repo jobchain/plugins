@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { agentKeyValidationMessage, isWellFormedAgentKey, normalizeAgentKey } from './agentKey';
-import { SECRET_NAME, SERVER_LABEL, SERVER_URL } from './constants';
+import { PERSONAL_AGENTS_PAGE, SECRET_NAME, SERVER_LABEL, SERVER_URL } from './constants';
 
 /**
  * Offers the Jobchain MCP server to VS Code.
@@ -82,8 +82,7 @@ export class JobchainMcpProvider
       'Remove the Jobchain agent key from VS Code?',
       {
         modal: true,
-        detail:
-          'The Jobchain MCP server disappears from VS Code until you set a key again. The key itself stays valid until it expires or is revoked in the Jobchain app (Wallet → Robots).',
+        detail: `The Jobchain MCP server disappears from VS Code until you set a key again. The key itself stays valid until it expires or the agent is stopped: a personal agent, at ${PERSONAL_AGENTS_PAGE}; a company agent, through the Jobchain API.`,
       },
       'Remove',
     );
@@ -145,9 +144,8 @@ export class JobchainMcpProvider
     const input = await vscode.window.showInputBox(
       {
         title: 'Jobchain agent key',
-        prompt:
-          'Paste the agent key (jobs_live_… or jobs_test_…) that the Jobchain app showed when an owner or admin created the agent (Wallet → Robots). It is stored in VS Code secret storage.',
-        placeHolder: 'jobs_live_…',
+        prompt: `Paste the key Jobchain showed once when the agent was created. This version uses the test environment, so the key starts with jobs_test_. Create a personal agent at ${PERSONAL_AGENTS_PAGE}. The key is stored in VS Code secret storage.`,
+        placeHolder: 'jobs_test_…',
         password: true,
         ignoreFocusOut: true,
         validateInput: agentKeyValidationMessage,

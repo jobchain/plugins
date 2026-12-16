@@ -2,8 +2,8 @@
   "name": "jobchain",
   "publisher": "jobchain",
   "displayName": "Jobchain",
-  "description": "Connect your AI assistant in VS Code to Jobchain: create and manage job-posting drafts for your company. Everything is a draft until a person approves it with their PIN in the Jobchain app.",
-  "version": "0.3.2",
+  "description": "Connect your AI assistant in VS Code to Jobchain. Personal agent: search and save job offers, see your applications and when you are busy. Company agent: job-posting drafts and Social text posts. Test environment.",
+  "version": "0.3.3",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
   "homepage": "https://www.jobchain.com",
@@ -26,7 +26,10 @@
     "jobchain",
     "mcp",
     "jobs",
+    "job search",
     "recruiting",
+    "calendar",
+    "social",
     "agents"
   ],
   "activationEvents": [

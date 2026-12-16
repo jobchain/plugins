@@ -17,6 +17,12 @@ export const COMMAND_SET_KEY = 'jobchain.setAgentKey';
 export const COMMAND_REMOVE_KEY = 'jobchain.removeAgentKey';
 export const COMMAND_SHOW_MENU = 'jobchain.showMenu';
 
+/**
+ * Where a person creates and stops a PERSONAL agent. Text shown in messages, never opened by the
+ * extension. Same environment as SERVER_URL: change both together.
+ */
+export const PERSONAL_AGENTS_PAGE = 'app.dev0.jobchain.dev/agentes';
+
 /** Opened from the status bar menu only (never sent the key). */
 export const WEB_URL = 'https://www.jobchain.com';
 export const HELP_URL = 'https://github.com/jobchain/plugins/tree/main/vscode#readme';

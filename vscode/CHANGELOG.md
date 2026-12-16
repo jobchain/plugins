@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.3 (pre-release)
+
+- Texts updated for **people and companies**. A personal agent can search and save job offers, see
+  your applications and see when you are busy. A company agent works with job-posting drafts and
+  with Social text posts. These tools come from the Jobchain server, so version 0.3.2 has them too.
+- Corrected how to get a key. Personal agents are created on the web, at
+  `app.dev0.jobchain.dev/agentes`. Versions 0.3.0 to 0.3.2 pointed to **Wallet → Robots** in the app,
+  which was wrong: that screen is for robots and vehicles.
+- Corrected the claim that everything stays a draft. Some actions take effect at once: see the README.
+- The key box now shows `jobs_test_…`, because this version connects to the test environment, which
+  does not accept `jobs_live_` keys.
+- Same server as before and the same limitation: the Local agent harness only.
+
 ## 0.3.2 (pre-release)
 
 - New icon: the Jobchain app icon (shield on a white background, 256 px), readable on light and dark themes.
