@@ -98,8 +98,9 @@ and what it can do.
 - Search and read open job offers. Up to 300 searches a day.
 - Save an offer to your saved jobs, with a short note, or remove one that an agent saved. Up to 50
   of each a day. This takes effect at once. It never touches what you saved yourself.
-- List your saved jobs and your applications. Applying is up to you, in the Jobchain app, with your
-  PIN.
+- List your saved jobs and your applications. No screen in the Jobchain app or website lists saved
+  jobs yet, so ask the chat for them. Applying is up to you: find the offer in the Jobchain app
+  (**Buscar → Empleos**) and confirm with your PIN.
 - List when you are busy. It sees event titles only if you allowed it, and never the titles of
   company events.
 

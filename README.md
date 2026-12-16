@@ -4,7 +4,8 @@ Use Claude Code or OpenAI Codex with [Jobchain](https://www.jobchain.com) throug
 acts for **you** or for **your company**.
 
 - **Personal agent**, for a person looking for work: searches open job offers, saves them for you,
-  and sees your applications and when you are busy. It cannot apply for you.
+  and sees your applications and when you are busy. It cannot apply for you. No Jobchain screen lists
+  saved offers yet: ask the assistant for them.
 - **Company agent**, for a company that hires or posts on Social: prepares job-posting drafts and
   text posts, and reads the company's posts, comments and statistics. A post is published only when
   an owner or admin approves it with their PIN.
@@ -100,7 +101,8 @@ Al activarlo, te pide la clave del agente (`jobs_test_…`):
 
 - **Agente personal**, para quien busca empleo: se crea en
   [app.dev0.jobchain.dev/agentes](https://app.dev0.jobchain.dev/agentes) → **Crear agente**. Busca y
-  guarda ofertas, y ve tus candidaturas y cuándo estás ocupado. No aplica por ti.
+  guarda ofertas, y ve tus candidaturas y cuándo estás ocupado. No aplica por ti. Todavía no hay
+  pantalla con las ofertas guardadas: pídeselas al asistente.
 - **Agente de empresa**, para contratar o publicar en Social: por ahora solo se crea por la API de
   Jobchain. Prepara borradores de vacante y posts de texto, y una persona aprueba los posts con su PIN.
 

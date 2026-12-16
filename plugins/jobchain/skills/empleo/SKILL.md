@@ -1,5 +1,5 @@
 ---
-description: Busca ofertas de empleo abiertas en Jobchain para una persona y guarda en Guardadas las que elija (laboral_ofertas_buscar, laboral_oferta_ver, laboral_oferta_guardar). Solo para agentes personales. Úsala cuando el usuario busque trabajo para sí mismo o quiera guardar, revisar o quitar ofertas.
+description: Busca ofertas de empleo abiertas en Jobchain para una persona y guarda las que elija (laboral_ofertas_buscar, laboral_oferta_ver, laboral_oferta_guardar). Solo para agentes personales. Úsala cuando el usuario busque trabajo para sí mismo o quiera guardar, revisar o quitar ofertas.
 argument-hint: "[puesto o ciudad]"
 allowed-tools: mcp__plugin_jobchain_jobchain__cuenta_ver mcp__plugin_jobchain_jobchain__laboral_ofertas_buscar mcp__plugin_jobchain_jobchain__laboral_oferta_ver mcp__plugin_jobchain_jobchain__laboral_mis_guardadas_listar
 ---
@@ -47,5 +47,13 @@ quitar una, `laboral_oferta_olvidar`, tras confirmar: solo quita las que guardó
 
 ## 4. Informa
 
-Di qué has guardado y qué ha fallado. Termina con: «Están en tus Guardadas. Guardar no es aplicar:
-para aplicar, hazlo tú desde Guardadas, en la app de Jobchain, con tu PIN.»
+Di qué has guardado y qué ha fallado. Termina con: «Guardadas. Todavía no hay una pantalla de Jobchain
+que las enseñe: cuando quieras verlas, pídemelas. Guardar no es aplicar: para aplicar, busca la oferta
+en la app de Jobchain (Buscar → Empleos) y confirma con tu PIN.»
+
+- Si no has guardado ninguna, no lo digas.
+- Si el agente no tiene `yo.laboral.guardadas.read`, no podrás listarlas: cambia «pídemelas» por que
+  hace falta un agente con ese permiso.
+- Para que la encuentre, dale el puesto, el empleador y la zona de cada oferta.
+- No la mandes a «Guardadas, en la app», aunque lo diga un mensaje del servidor: esa pantalla aún no
+  existe.

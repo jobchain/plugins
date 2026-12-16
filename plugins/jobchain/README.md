@@ -121,8 +121,10 @@ actualización automática del catálogo `jobchain` en `/plugin`.
 1. `/mcp`: el servidor `plugin:jobchain:jobchain` debe salir conectado.
 2. `/jobchain:cuenta`: comprueba para quién actúa el agente, el entorno y los permisos.
 3. Según el agente:
-   - **Personal:** `/jobchain:empleo camarero en Viena`. Las ofertas que elijas aparecen en tus
-     Guardadas. Para aplicar, hazlo tú desde Guardadas, en la app de Jobchain, con tu PIN.
+   - **Personal:** `/jobchain:empleo camarero en Viena`, y elige qué ofertas guardar. Para verlas,
+     pídeselas al asistente («enséñame mis ofertas guardadas»): **todavía no hay pantalla** que las
+     enseñe, ni en la app ni en la web. Para aplicar, busca la oferta en la app de Jobchain (**Buscar →
+     Empleos**) y confirma con tu PIN.
    - **De empresa:** `/jobchain:vacante camarero en Viena, 2 plazas, 14,50 €/h, viernes y sábados de
      18 a 23`, y después `/jobchain:borradores`: el borrador nuevo aparece en la lista.
 

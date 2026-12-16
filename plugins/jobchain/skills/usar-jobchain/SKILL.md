@@ -45,14 +45,18 @@ clave.
 |---|---|---|---|
 | `laboral_ofertas_buscar` | `yo.laboral.ofertas.read` | Busca ofertas abiertas. Hasta 300 al día | 0,002 € |
 | `laboral_oferta_ver` | `yo.laboral.ofertas.read` | Una oferta abierta | 0,001 € |
-| `laboral_oferta_guardar` | `yo.laboral.guardadas.write` | La deja en Guardadas, con una nota opcional. Hasta 50 al día | 0,001 € |
+| `laboral_oferta_guardar` | `yo.laboral.guardadas.write` | Guarda la oferta, con una nota opcional. Hasta 50 al día | 0,001 € |
 | `laboral_oferta_olvidar` | `yo.laboral.guardadas.write` | Quita una que guardó un agente. Hasta 50 al día | 0 € |
-| `laboral_mis_guardadas_listar` | `yo.laboral.guardadas.read` | Sus Guardadas | 0,001 € por página |
+| `laboral_mis_guardadas_listar` | `yo.laboral.guardadas.read` | Sus ofertas guardadas, por ella o por un agente | 0,001 € por página |
 | `laboral_mis_candidaturas_listar` | `yo.laboral.candidaturas.read` | Sus candidaturas y su estado | 0,001 € por página |
 | `calendario_mis_citas_listar` | `yo.calendario.citas.read` | Cuándo está ocupada, en 92 días como mucho | 0,001 € por página |
 
-- **Guardar y quitar ofertas se hace al momento**, sin borrador ni PIN. Guardar no es aplicar: aplica
-  la persona desde Guardadas, en la app de Jobchain, con su PIN. No digas que has aplicado.
+- **Guardar y quitar ofertas se hace al momento**, sin borrador ni PIN. Guardar no es aplicar: no digas
+  que has aplicado. Para aplicar, la persona busca la oferta en la app de Jobchain (Buscar → Empleos)
+  y confirma con su PIN.
+- **Todavía no hay pantalla, ni en la app ni en la web, que enseñe las ofertas guardadas.** Se ven
+  pidiéndotelas (`laboral_mis_guardadas_listar`). Si un mensaje del servidor manda a «Guardadas, en la
+  app de Jobchain», esa pantalla aún no existe: no mandes allí a la persona.
 - Lo que guardó la persona no lo toques (`saved_by_person`).
 - Estas herramientas no usan `claveIdempotencia`: repetir guardar o quitar no duplica nada.
 - Las candidaturas y la agenda son datos sensibles: úsalos solo para lo que pide la persona.
@@ -158,8 +162,9 @@ propuestas** son `borradorId`, `propuestaId`, `estado` y `limite`. Páginas de 1
 
 Los errores llegan con `isError: true` y un JSON
 `{ error, mensaje, siguientePaso?, detalles?, reintentarEnSegundos? }`. Decide por `error` (la
-clave), no por el texto. Si trae `siguientePaso`, haz lo que diga, con una excepción: algunos
-mensajes del servidor dicen que los agentes se crean en «Billetera → Robots». Hoy no es así:
+clave), no por el texto. Si trae `siguientePaso`, haz lo que diga, salvo en tres casos en que los
+mensajes del servidor mandan a un sitio equivocado. «Guardadas, en la app» y «área de empresa →
+Propuestas» aún no existen (ver arriba). Y los agentes no se crean en «Billetera → Robots», sino así:
 
 - **Agente personal:** se crea en `app.dev0.jobchain.dev/agentes` → «Crear agente». Esa página no
   puede renovar una clave: si caduca, la persona crea otro agente.
@@ -174,7 +179,7 @@ mensajes del servidor dicen que los agentes se crean en «Billetera → Robots»
 | `agent_token_rejected`, `invalid_access_token` (401) | Reintenta UNA vez pasado `reintentarEnSegundos`. Si se repite, para y avisa |
 | `agent_scope_missing` (403) | Di qué permiso falta (`detalles`) y que hace falta otro agente con él. No reintentes |
 | `agent_token_not_allowed`, `secure_operation_not_permitted` (403) | Lo tiene que hacer una persona. No busques otro camino |
-| `agent_billing_blocked` (402) | Para. Solo siguen `cuenta_ver`, descartar borradores, retirar propuestas o posts y quitar de Guardadas. **Proponer no**, aunque cueste 0 €. No descartes ni retires nada por este error. Se desbloquea el día 1 (UTC) o, si es el crédito del plan, unos minutos después de subir de plan |
+| `agent_billing_blocked` (402) | Para. Solo siguen `cuenta_ver`, descartar borradores, retirar propuestas o posts y quitar ofertas guardadas. **Proponer no**, aunque cueste 0 €. No descartes ni retires nada por este error. Se desbloquea el día 1 (UTC) o, si es el crédito del plan, unos minutos después de subir de plan |
 | `rate_limit_reached`, `agent_key_rate_limited`, `too_many_auth_failures` (429) | Espera `reintentarEnSegundos` (60 si no viene) y reintenta una vez. Nunca en paralelo. Si se repite con `agent_key_rate_limited`, puede que la clave se use en varios sitios |
 | `upstream_unreachable`, `agent_limits_unavailable`, `shutting_down` (503) | Reintenta tras `reintentarEnSegundos`, 3 veces como mucho, doblando la espera |
 | `agents_disabled` (503), `feature_not_enabled` (423) | Está apagado en este entorno. Avisa y no reintentes |
@@ -187,8 +192,8 @@ mensajes del servidor dicen que los agentes se crean en «Billetera → Robots»
 |---|---|
 | `daily_limit_reached` | Tope diario de la persona, sumando sus agentes. Espera a las 00:00 UTC. No reintentes |
 | `job_not_found` | La oferta no existe o ya no está abierta: busca otra |
-| `saved_by_person` | La guardó la persona: déjala |
-| `job_not_saved` | Ya no está en Guardadas: no hagas nada |
+| `saved_by_person` | La guardó la persona: déjala. Si quiere quitarla, lo hace ella en la ficha de la oferta, en la app |
+| `job_not_saved` | Ya no está guardada: no hagas nada |
 | `saved_job_note_invalid` | Reescribe la nota: texto plano, 280 caracteres como mucho, sin enlaces |
 | `invalid_date_range` | Fechas ISO 8601 con zona, `desde` y `hasta` juntas, 92 días como mucho |
 | `invalid_me_page_limit`, `invalid_query_parameter`, `invalid_application_status_filter` | Corrige el parámetro y repite |

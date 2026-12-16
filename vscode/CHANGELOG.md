@@ -8,6 +8,8 @@
 - Corrected how to get a key. Personal agents are created on the web, at
   `app.dev0.jobchain.dev/agentes`. Versions 0.3.0 to 0.3.2 pointed to **Wallet → Robots** in the app,
   which was wrong: that screen is for robots and vehicles.
+- Says where saved job offers are: ask the chat. No Jobchain screen lists them yet, even if a server
+  message mentions **Guardadas** in the app.
 - Corrected the claim that everything stays a draft. Some actions take effect at once: see the README.
 - The key box now shows `jobs_test_…`, because this version connects to the test environment, which
   does not accept `jobs_live_` keys.
